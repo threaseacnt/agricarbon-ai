@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detailed supplier profile - AgriCarbon AI Scope 3 Emissions Platform">
+    <title>Supplier Details | AgriCarbon AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2.5" />
+                        <path d="M12 25C12 25 15 18 20 18C25 18 28 25 28 25" stroke="url(#logoGrad)" stroke-width="2"
+                            stroke-linecap="round" />
+                        <path d="M20 18V10M20 10L16 14M20 10L24 14" stroke="url(#logoGrad)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="20" cy="28" r="3" fill="url(#logoGrad)" />
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10B981" />
+                                <stop offset="100%" stop-color="#3B82F6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Agri<span class="highlight">Carbon</span> AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#dashboard">Dashboard</a></li>
+                <li><a href="index.html#suppliers" class="active">Suppliers</a></li>
+                <li><a href="index.html#calculator">Calculator</a></li>
+                <li><a href="index.html#insights">AI Insights</a></li>
+                <li><a href="index.html#reports">Reports</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-icon" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content page-content">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Dashboard</a>
+            <span class="separator">/</span>
+            <a href="index.html#suppliers">Suppliers</a>
+            <span class="separator">/</span>
+            <span class="current" id="supplierNameBreadcrumb">Supplier Details</span>
+        </div>
+
+        <!-- Supplier Header -->
+        <section class="supplier-header glass-card">
+            <div class="supplier-header-content">
+                <div class="supplier-avatar-large" id="supplierAvatar">GF</div>
+                <div class="supplier-info-header">
+                    <div class="supplier-title">
+                        <h1 id="supplierName">Loading...</h1>
+                        <span class="status-badge active" id="supplierStatus">Active</span>
+                    </div>
+                    <p class="supplier-category" id="supplierCategory">Category</p>
+                    <p class="supplier-location" id="supplierLocation">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span>Location</span>
+                    </p>
+                </div>
+            </div>
+            <div class="supplier-actions">
+                <button class="btn-secondary" id="editSupplierBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    Edit Supplier
+                </button>
+                <button class="btn-outline" id="exportSupplierBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                    Export Data
+                </button>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <div class="supplier-stats-grid">
+            <div class="stat-card glass-card">
+                <div class="stat-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="totalEmissions">0</span>
+                    <span class="stat-label">Total Emissions (tCO₂e)</span>
+                </div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                        <polyline points="17 6 23 6 23 12" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value trend-indicator" id="emissionTrend">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                        </svg>
+                        0%
+                    </span>
+                    <span class="stat-label">Emission Trend</span>
+                </div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="sustainabilityScore">0</span>
+                    <span class="stat-label">Sustainability Score</span>
+                </div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-icon orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-value" id="recordCount">0</span>
+                    <span class="stat-label">Emission Records</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="supplier-content-grid">
+            <!-- Emission Trend Chart -->
+            <div class="chart-container glass-card">
+                <div class="chart-header">
+                    <h3>Monthly Emissions Trend</h3>
+                    <div class="date-filter">
+                        <button class="filter-btn active" data-period="6m">6 Months</button>
+                        <button class="filter-btn" data-period="12m">12 Months</button>
+                        <button class="filter-btn" data-period="all">All Time</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper" style="height: 350px;">
+                    <canvas id="supplierEmissionsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Contact & Details -->
+            <div class="details-card glass-card">
+                <h3>Contact Information</h3>
+                <div class="detail-list">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Email</span>
+                            <a href="#" class="detail-value" id="supplierEmail">-</a>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Phone</span>
+                            <span class="detail-value" id="supplierPhone">-</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Contract Period</span>
+                            <span class="detail-value" id="contractPeriod">-</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Supplier Since</span>
+                            <span class="detail-value" id="supplierSince">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Notes</h3>
+                <div class="notes-content" id="supplierNotes">
+                    <p class="empty-notes">No notes available for this supplier.</p>
+                </div>
+            </div>
+
+            <!-- Emission Records Table -->
+            <div class="records-table-container glass-card">
+                <div class="table-header">
+                    <h3>Emission Records</h3>
+                    <button class="btn-primary" id="addEmissionBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 8v8M8 12h8" />
+                        </svg>
+                        Add Record
+                    </button>
+                </div>
+                <table class="suppliers-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product Type</th>
+                            <th>Quantity</th>
+                            <th>Production</th>
+                            <th>Transport</th>
+                            <th>Total (tCO₂e)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="emissionRecordsBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Sustainability Assessment -->
+            <div class="assessment-card glass-card">
+                <h3>Sustainability Assessment</h3>
+                <div class="assessment-score">
+                    <div class="score-circle" id="scoreCircle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)"
+                                stroke-width="8" />
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#scoreGrad)" stroke-width="8"
+                                stroke-dasharray="283" stroke-dashoffset="70" stroke-linecap="round"
+                                transform="rotate(-90 50 50)" id="scoreProgress" />
+                            <defs>
+                                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#10B981" />
+                                    <stop offset="100%" stop-color="#3B82F6" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="score-value" id="assessmentScore">78</div>
+                    </div>
+                    <div class="score-breakdown">
+                        <div class="breakdown-item">
+                            <span>Emission Intensity</span>
+                            <div class="mini-bar">
+                                <div class="mini-fill" style="width: 72%"></div>
+                            </div>
+                            <span>72/100</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Data Transparency</span>
+                            <div class="mini-bar">
+                                <div class="mini-fill" style="width: 85%"></div>
+                            </div>
+                            <span>85/100</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Reduction Progress</span>
+                            <div class="mini-bar">
+                                <div class="mini-fill" style="width: 65%"></div>
+                            </div>
+                            <span>65/100</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Certification Status</span>
+                            <div class="mini-bar">
+                                <div class="mini-fill" style="width: 90%"></div>
+                            </div>
+                            <span>90/100</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="assessment-recommendations">
+                    <h4>Recommendations</h4>
+                    <ul>
+                        <li>Request updated carbon intensity data for Q2</li>
+                        <li>Consider adding renewable energy requirements to contract</li>
+                        <li>Schedule sustainability review meeting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Emission Modal -->
+    <div class="modal-overlay" id="addEmissionModal">
+        <div class="modal glass-card">
+            <div class="modal-header">
+                <h3>Add Emission Record</h3>
+                <button class="modal-close" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <form id="addEmissionForm" class="modal-form">
+                <input type="hidden" id="emissionSupplierId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emissionDate">Date</label>
+                        <input type="date" id="emissionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emissionProductType">Product Type</label>
+                        <select id="emissionProductType" required>
+                            <option value="">Select type</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emissionQuantity">Quantity</label>
+                        <input type="number" id="emissionQuantity" step="0.01" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emissionUnit">Unit</label>
+                        <select id="emissionUnit">
+                            <option value="kg">Kilograms (kg)</option>
+                            <option value="tonnes">Tonnes</option>
+                            <option value="liters">Liters</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productionEmissions">Production Emissions (tCO₂e)</label>
+                        <input type="number" id="productionEmissions" step="0.001" placeholder="0.000">
+                    </div>
+                    <div class="form-group">
+                        <label for="transportEmissions">Transport Emissions (tCO₂e)</label>
+                        <input type="number" id="transportEmissions" step="0.001" placeholder="0.000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="emissionNotes">Notes (Optional)</label>
+                    <textarea id="emissionNotes" rows="3" placeholder="Add any additional notes..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Supplier Modal -->
+    <div class="modal-overlay" id="editSupplierModal">
+        <div class="modal glass-card" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Edit Supplier</h3>
+                <button class="modal-close" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <form id="editSupplierForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editSupplierName">Name</label>
+                        <input type="text" id="editSupplierName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSupplierCategory">Category</label>
+                        <select id="editSupplierCategory" required>
+                            <option value="fertilizers">Fertilizers</option>
+                            <option value="seeds">Seeds</option>
+                            <option value="feed">Animal Feed</option>
+                            <option value="pesticides">Pesticides</option>
+                            <option value="equipment">Equipment</option>
+                            <option value="packaging">Packaging</option>
+                            <option value="fuel">Fuel</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editSupplierLocation">Location</label>
+                    <input type="text" id="editSupplierLocation">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editSupplierEmail">Email</label>
+                        <input type="email" id="editSupplierEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="editSupplierPhone">Phone</label>
+                        <input type="tel" id="editSupplierPhone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editSupplierScore">Sustainability Score</label>
+                        <input type="number" id="editSupplierScore" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="editSupplierStatus">Status</label>
+                        <select id="editSupplierStatus">
+                            <option value="active">Active</option>
+                            <option value="pending">Pending</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editSupplierNotes">Notes</label>
+                    <textarea id="editSupplierNotes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+    <script src="supplier-detail.js"></script>
+</body>
+
+</html>
